@@ -62,3 +62,21 @@ André de Oliveira França — Especialista Oracle | Desenvolvedor Back-end Sên
 [LinkedIn](https://www.linkedin.com/in/andre-o-franca) · Série **Oracle na Prática**
 
 Licença MIT.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    F[Trigger Forms<br/>regra presa na tela] -->|extração| PK[pedido_pkg<br/>regra no banco]
+    PK --> F
+    PK --> API[API Quarkus<br/>Resource · Service · Repository]
+    API --> W[Cliente web/mobile]
+    TS[Testes PL/SQL e JUnit] --> PK
+    TS --> API
+```
+
+## O que este projeto demonstra
+
+- Extração segura de regra de negócio do Forms para package
+- A mesma regra servindo tela legada e API moderna ao mesmo tempo
+- Testes dos dois lados da migração
